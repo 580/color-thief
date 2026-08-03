@@ -13,23 +13,20 @@
     <div id="result"></div>
 
     <script type="module">
-        import ColorThief from '../../dist/color-thief.mjs';
+        import { getColorSync } from '../../dist/index.js';
 
-        const colorThief = new ColorThief();
-
-
-        const img = document.querySelector('img');
+        const image = document.querySelector('img');
 
         function getColorFromImage(img) {
-            const result = colorThief.getColor(img);
-            document.querySelector('#result').innerText = result;
+            const result = getColorSync(img);
+            document.querySelector('#result').innerText = result ? result.array().toString() : 'null';
         }
 
-        if (img.complete) {
-            getColorFromImage(img);
+        if (image.complete) {
+            getColorFromImage(image);
         } else {
             image.addEventListener('load', function() {
-                getColorFromImage(img);
+                getColorFromImage(image);
             });
         }
     </script>

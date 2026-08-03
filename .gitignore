@@ -14,5 +14,8 @@ Thumbs.db
 Rakefile
 rsync-exclude
 node_modules
+dist
 
 .idea
+CLAUDE.md
+*.tsbuildinfo
